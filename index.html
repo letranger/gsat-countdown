@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>GSAT.EXE — 學測倒數終端機</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="crt" data-level="normal">
+
+<div class="screen">
+  <header class="bar bar-top">
+    <span class="brand"><span class="brand-mark">■</span> GSAT.EXE (Claude Code+Claude Opus 5.5) // SYSTEM ONLINE</span>
+    <span class="status" id="status-msg" aria-hidden="true">BOOTING...</span>
+    <span class="stage-badge" id="stage-badge">BOOTING</span>
+  </header>
+
+  <main class="panes">
+    <!-- 左：學測倒數 -->
+    <section class="pane pane-countdown" aria-label="學測倒數">
+      <div class="pane-head"><span class="prompt">C:\GSAT&gt;</span> <span id="cd-prompt">countdown</span></div>
+
+      <div class="pane-body">
+        <div class="cd" id="cd-running">
+          <p class="cd-lead" id="cd-lead">距離學測還有</p>
+          <p class="cd-days"><span class="num" id="cd-days">--</span><span class="unit">天</span></p>
+          <p class="cd-hm">
+            <span class="num" id="cd-hours">--</span><span class="unit">小時</span>
+            <span class="num" id="cd-mins">--</span><span class="unit">分鐘</span>
+          </p>
+          <p class="cd-stage" id="cd-stage">&gt; LOADING...</p>
+        </div>
+
+        <div class="cd cd-ended" id="cd-ended" hidden>
+          <p class="cd-mission">MISSION START</p>
+          <p class="cd-wish">學測開始了。<br>祝你把會的都寫對，<br>不會的也猜對。</p>
+        </div>
+      </div>
+
+      <div class="pane-foot" id="cd-target">TARGET: --</div>
+    </section>
+
+    <!-- 右：語錄輪播 -->
+    <section class="pane pane-quotes" aria-label="語錄">
+      <div class="pane-head">
+        <span class="paused-flag" id="quote-paused" hidden>[PAUSED]</span>&nbsp;
+      </div>
+
+      <div class="pane-body quote-box" id="quote-box">
+        <p class="quote-text" id="quote-text"><span id="quote-typed"></span><span class="cursor" aria-hidden="true"></span><span class="quote-rest" id="quote-rest" aria-hidden="true"></span></p>
+      </div>
+
+      <div class="pane-foot quote-foot">
+        <div class="progress" aria-hidden="true"><div class="progress-fill" id="quote-progress"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bar bar-bottom">
+    <span id="clock">----</span>
+    <span class="sys" id="sys-quotes">QUOTES.DB: --</span>
+    <span class="sys hint">[S] SETUP</span>
+    <span id="ver">GSAT.EXE v1.0</span>
+  </footer>
+</div>
+
+<div class="fx fx-scanlines" aria-hidden="true"></div>
+<div class="fx fx-vignette" aria-hidden="true"></div>
+
+<!-- 設定面板（按 S 開啟） -->
+<div class="settings" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+  <div class="settings-win">
+    <div class="settings-title" id="settings-title">SETUP.EXE — 系統設定</div>
+    <div class="settings-body">
+      <label class="row">
+        <span class="lbl">語錄輪播間隔</span>
+        <input type="range" id="set-interval" step="5" value="15">
+        <output id="set-interval-out">15 秒</output>
+      </label>
+      <label class="row row-check">
+        <span class="lbl">CRT 特效</span>
+        <input type="checkbox" id="set-crt">
+        <span class="hint-text">掃描線／光暈／暗角</span>
+      </label>
+      <label class="row row-check">
+        <span class="lbl">打字機動畫</span>
+        <input type="checkbox" id="set-typing">
+        <span class="hint-text">語錄逐字出現</span>
+      </label>
+      <label class="row">
+        <span class="lbl">文字亮度</span>
+        <input type="range" id="set-brightness" step="5" value="100">
+        <output id="set-brightness-out">100%</output>
+      </label>
+      <div class="keys">
+        <div><kbd>F</kbd> 全螢幕</div>
+        <div><kbd>Space</kbd> 下一則</div>
+        <div><kbd>P</kbd> 暫停／恢復輪播</div>
+        <div><kbd>S</kbd> 設定面板</div>
+        <div><kbd>Esc</kbd> 關閉面板</div>
+      </div>
+      <div class="settings-actions">
+        <button type="button" id="set-reset">[ 恢復預設值 ]</button>
+        <button type="button" id="set-close">[ 關閉 ]</button>
+      </div>
+      <p class="settings-note">設定只存在這台電腦的瀏覽器中。</p>
+    </div>
+  </div>
+</div>
+
+<noscript><p class="noscript">GSAT.EXE 需要啟用 JavaScript。</p></noscript>
+
+<script src="data/data.js"></script>
+<script src="js/countdown.js"></script>
+<script src="js/quotes.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

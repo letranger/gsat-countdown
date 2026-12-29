@@ -1,0 +1,562 @@
+{
+  "_comment": "語錄資料庫。新增語錄時請給唯一 id（建議 分類-流水號），category 須為 categories 中的 key。",
+  "categories": {
+    "anti": "反雞湯型",
+    "dark": "黑色幽默型",
+    "gsat": "學測限定型",
+    "roast": "先嘲諷再鼓勵型",
+    "code": "電腦與程式設計梗"
+  },
+  "quotes": [
+    {
+      "id": "anti-001",
+      "category": "anti",
+      "text": "只要努力，就會有收穫。至少會收穫黑眼圈。"
+    },
+    {
+      "id": "anti-002",
+      "category": "anti",
+      "text": "今天不讀書，明天也不會想讀。所以還是現在開始吧。"
+    },
+    {
+      "id": "anti-003",
+      "category": "anti",
+      "text": "夢想還是要有的，萬一考卷上剛好有呢？"
+    },
+    {
+      "id": "anti-004",
+      "category": "anti",
+      "text": "成功的路上並不擁擠，因為大家都在滑手機。"
+    },
+    {
+      "id": "anti-005",
+      "category": "anti",
+      "text": "書到用時方恨少，其實沒用時也挺少的。"
+    },
+    {
+      "id": "anti-006",
+      "category": "anti",
+      "text": "天才是 1% 的靈感加 99% 的汗水。汗水你已經備妥了，靈感請自行下載。"
+    },
+    {
+      "id": "anti-007",
+      "category": "anti",
+      "text": "不要和別人比，和昨天的自己比就好。反正他也沒讀多少。"
+    },
+    {
+      "id": "anti-008",
+      "category": "anti",
+      "text": "你不是一個人在戰鬥，全國十幾萬人都跟你一樣慌。"
+    },
+    {
+      "id": "anti-009",
+      "category": "anti",
+      "text": "每天進步一點點，一百天後就會進步一百點點。數學上沒錯。"
+    },
+    {
+      "id": "anti-010",
+      "category": "anti",
+      "text": "今天的努力，是為了明天可以理直氣壯地睡覺。"
+    },
+    {
+      "id": "anti-011",
+      "category": "anti",
+      "text": "世上無難事，只怕有考試。"
+    },
+    {
+      "id": "anti-012",
+      "category": "anti",
+      "text": "只要心中有光，就看得見考卷。不過開燈比較有效。"
+    },
+    {
+      "id": "anti-013",
+      "category": "anti",
+      "text": "有志者事竟成。沒志者，請趕快去立一個。"
+    },
+    {
+      "id": "anti-014",
+      "category": "anti",
+      "text": "明日復明日，明日何其多。但距離學測的明日，已經數得出來了。"
+    },
+    {
+      "id": "anti-015",
+      "category": "anti",
+      "text": "書山有路勤為徑，但沒有人說有電梯。"
+    },
+    {
+      "id": "anti-016",
+      "category": "anti",
+      "text": "休息是為了走更長的路，不是為了躺更久的床。"
+    },
+    {
+      "id": "anti-017",
+      "category": "anti",
+      "text": "努力不一定會成功，但不努力一定很輕鬆。輕鬆到考場上會很不輕鬆。"
+    },
+    {
+      "id": "anti-018",
+      "category": "anti",
+      "text": "人生沒有白走的路，每一步都算數。數學也是。"
+    },
+    {
+      "id": "anti-019",
+      "category": "anti",
+      "text": "船到橋頭自然直，前提是你有上船。"
+    },
+    {
+      "id": "anti-020",
+      "category": "anti",
+      "text": "計畫趕不上變化，變化趕不上考試日期。"
+    },
+    {
+      "id": "anti-021",
+      "category": "anti",
+      "text": "萬事起頭難，中間難，結尾也難。但至少會結束。"
+    },
+    {
+      "id": "anti-022",
+      "category": "anti",
+      "text": "相信自己做得到。如果不信，就先做做看再說。"
+    },
+    {
+      "id": "dark-001",
+      "category": "dark",
+      "text": "好消息：學測只有三天。壞消息：就是那三天。"
+    },
+    {
+      "id": "dark-002",
+      "category": "dark",
+      "text": "距離學測越近，時間過得越快。這是相對論最好的實證。"
+    },
+    {
+      "id": "dark-003",
+      "category": "dark",
+      "text": "你的筆記很漂亮，唯一的缺點是還沒看過。"
+    },
+    {
+      "id": "dark-004",
+      "category": "dark",
+      "text": "每次說「讀完這章就睡」，這章都特別長。"
+    },
+    {
+      "id": "dark-005",
+      "category": "dark",
+      "text": "冬天最冷的不是寒流，是模考成績單。"
+    },
+    {
+      "id": "dark-006",
+      "category": "dark",
+      "text": "熬夜讀書的成果：記住了每一種咖啡的價格。"
+    },
+    {
+      "id": "dark-007",
+      "category": "dark",
+      "text": "我不是在拖延，我是在等靈感。靈感說它也在等我。"
+    },
+    {
+      "id": "dark-008",
+      "category": "dark",
+      "text": "鬧鐘響了三次，夢裡的我已經考完了。"
+    },
+    {
+      "id": "dark-009",
+      "category": "dark",
+      "text": "書桌整理好了，筆排整齊了，水也倒好了。現在只差讀書了。"
+    },
+    {
+      "id": "dark-010",
+      "category": "dark",
+      "text": "考卷上的每一題我都認得，只是它們不認得我。"
+    },
+    {
+      "id": "dark-011",
+      "category": "dark",
+      "text": "據非正式統計，考前打掃房間的效率是平常的十倍。"
+    },
+    {
+      "id": "dark-012",
+      "category": "dark",
+      "text": "寫錯不可怕，可怕的是走出考場才想起正確答案。"
+    },
+    {
+      "id": "dark-013",
+      "category": "dark",
+      "text": "能量守恆定律：讀書消耗的能量，會以零食的形式補回來。"
+    },
+    {
+      "id": "dark-014",
+      "category": "dark",
+      "text": "我的讀書計畫非常完整，只缺一個執行的人。"
+    },
+    {
+      "id": "dark-015",
+      "category": "dark",
+      "text": "時間就像海綿裡的水，擠一擠就有。只是我的海綿是乾的。"
+    },
+    {
+      "id": "dark-016",
+      "category": "dark",
+      "text": "「再五分鐘」是全世界最長的時間單位。"
+    },
+    {
+      "id": "dark-017",
+      "category": "dark",
+      "text": "平時不燒香，考前拜到文昌帝君都認得你了。"
+    },
+    {
+      "id": "dark-018",
+      "category": "dark",
+      "text": "這學期最認真的一次，是在數還剩幾天。"
+    },
+    {
+      "id": "dark-019",
+      "category": "dark",
+      "text": "腦袋說：我記住了。考卷說：你確定？"
+    },
+    {
+      "id": "dark-020",
+      "category": "dark",
+      "text": "讀書讀到一半突然很想整理人生，這就是考生的哲學時間。"
+    },
+    {
+      "id": "dark-021",
+      "category": "dark",
+      "text": "翻開課本的那一刻，手機突然變得特別有趣。"
+    },
+    {
+      "id": "dark-022",
+      "category": "dark",
+      "text": "考前一晚的人類，相信自己能在一小時內讀完一學期。"
+    },
+    {
+      "id": "gsat-001",
+      "category": "gsat",
+      "text": "准考證、身分證、2B 鉛筆、橡皮擦。這四樣東西比任何祕笈都重要。"
+    },
+    {
+      "id": "gsat-002",
+      "category": "gsat",
+      "text": "英文作文開頭，請不要再寫 With the development of technology 了。"
+    },
+    {
+      "id": "gsat-003",
+      "category": "gsat",
+      "text": "社會科考的是你對世界的理解，以及你對題目長度的耐心。"
+    },
+    {
+      "id": "gsat-004",
+      "category": "gsat",
+      "text": "自然科的題目常說「忽略空氣阻力」。可惜考試壓力不能忽略。"
+    },
+    {
+      "id": "gsat-005",
+      "category": "gsat",
+      "text": "混合題請寫在答題卷上，不是寫在心裡。"
+    },
+    {
+      "id": "gsat-006",
+      "category": "gsat",
+      "text": "考場上最安靜的聲音，是翻到最後一頁發現背面還有題目。"
+    },
+    {
+      "id": "gsat-007",
+      "category": "gsat",
+      "text": "一月的寒流會來，學測也會來，兩個都不會跟你商量。"
+    },
+    {
+      "id": "gsat-008",
+      "category": "gsat",
+      "text": "考前記得確認考場位置。考試當天才找教室，是一種極限運動。"
+    },
+    {
+      "id": "gsat-009",
+      "category": "gsat",
+      "text": "學測五科，五個 Boss，沒有存檔點。"
+    },
+    {
+      "id": "gsat-010",
+      "category": "gsat",
+      "text": "作答時看清楚題號。劃錯一格，整排都會陪你一起錯。"
+    },
+    {
+      "id": "gsat-011",
+      "category": "gsat",
+      "text": "選擇題留空，等於把分數親手送回去。"
+    },
+    {
+      "id": "gsat-012",
+      "category": "gsat",
+      "text": "考試開始前，請把手機關機，也把雜念關機。"
+    },
+    {
+      "id": "gsat-013",
+      "category": "gsat",
+      "text": "每一份歷屆試題，都是大考中心寫給你的情書。只是有點難懂。"
+    },
+    {
+      "id": "gsat-014",
+      "category": "gsat",
+      "text": "非選擇題要用黑色墨水的筆。鉛筆字掃描器會假裝沒看到。"
+    },
+    {
+      "id": "gsat-015",
+      "category": "gsat",
+      "text": "學測不考你多會熬夜，所以前一晚請早點睡。"
+    },
+    {
+      "id": "gsat-016",
+      "category": "gsat",
+      "text": "遲到超過二十分鐘就不能入場。鬧鐘請設兩個，不，三個。"
+    },
+    {
+      "id": "gsat-017",
+      "category": "gsat",
+      "text": "國文寫作的題目，可能比你的人生規劃還開放。"
+    },
+    {
+      "id": "gsat-018",
+      "category": "gsat",
+      "text": "數學考卷上的「試證明」，翻譯成白話是「你怎麼確定？」"
+    },
+    {
+      "id": "gsat-019",
+      "category": "gsat",
+      "text": "考場的時鐘走得特別快，這是物理學無法解釋的現象。"
+    },
+    {
+      "id": "gsat-020",
+      "category": "gsat",
+      "text": "寫完記得檢查條碼貼紙和座位號碼，別讓好答案找不到主人。"
+    },
+    {
+      "id": "gsat-021",
+      "category": "gsat",
+      "text": "學測的答案卡不收感情，只收正確的劃記。"
+    },
+    {
+      "id": "gsat-022",
+      "category": "gsat",
+      "text": "考前不用吃什麼補腦聖品，吃你平常吃的、睡你平常睡的就好。"
+    },
+    {
+      "id": "roast-001",
+      "category": "roast",
+      "text": "你說你還沒準備好？沒有人準備好過。現在開始就夠了。"
+    },
+    {
+      "id": "roast-002",
+      "category": "roast",
+      "text": "模考考爛了？很好，錯誤都提前出現了，正式考試就輪不到它們。"
+    },
+    {
+      "id": "roast-003",
+      "category": "roast",
+      "text": "昨天說要讀書，結果睡著了？沒關係，今天的你可以打臉昨天的你。"
+    },
+    {
+      "id": "roast-004",
+      "category": "roast",
+      "text": "單字背了又忘？大腦本來就這樣運作。忘了再背，第三次它就會乖乖留下來。"
+    },
+    {
+      "id": "roast-005",
+      "category": "roast",
+      "text": "拖延了一整天？好消息是，剩下的時間依然屬於你。"
+    },
+    {
+      "id": "roast-006",
+      "category": "roast",
+      "text": "數學又卡住了？卡住代表你正在學新東西，一路順到底才奇怪。"
+    },
+    {
+      "id": "roast-007",
+      "category": "roast",
+      "text": "覺得別人都比你厲害？他們也覺得別人比較厲害。大家都在演。"
+    },
+    {
+      "id": "roast-008",
+      "category": "roast",
+      "text": "讀不完？沒有人讀得完。把會的寫對，就已經贏很多了。"
+    },
+    {
+      "id": "roast-009",
+      "category": "roast",
+      "text": "不需要當最聰明的那個人，當最不放棄的那個就好。"
+    },
+    {
+      "id": "roast-010",
+      "category": "roast",
+      "text": "寫錯的題目很煩，但它們是最誠實的老師。"
+    },
+    {
+      "id": "roast-011",
+      "category": "roast",
+      "text": "今天效率很差？至少你坐到書桌前了。明天再多坐一下。"
+    },
+    {
+      "id": "roast-012",
+      "category": "roast",
+      "text": "焦慮代表你在乎。在乎很好，但記得吃飯和睡覺。"
+    },
+    {
+      "id": "roast-013",
+      "category": "roast",
+      "text": "想放棄的時候，先去喝杯水。通常喝完就不想放棄了，只想上廁所。"
+    },
+    {
+      "id": "roast-014",
+      "category": "roast",
+      "text": "考試只是一場考試，不是對你這個人的評分。"
+    },
+    {
+      "id": "roast-015",
+      "category": "roast",
+      "text": "遇到不會的題目？正常。全國考生都會遇到，大家公平地一起困惑。"
+    },
+    {
+      "id": "roast-016",
+      "category": "roast",
+      "text": "背了三次還背錯？那第四次就會對了。這叫經驗值。"
+    },
+    {
+      "id": "roast-017",
+      "category": "roast",
+      "text": "手機看了十次？那就在第十一次把它放遠一點。"
+    },
+    {
+      "id": "roast-018",
+      "category": "roast",
+      "text": "覺得來不及了？剩下的每一分鐘都還算數。"
+    },
+    {
+      "id": "roast-019",
+      "category": "roast",
+      "text": "寫不出來的題目先跳過，回頭再戰。人生也是。"
+    },
+    {
+      "id": "roast-020",
+      "category": "roast",
+      "text": "你已經比一年前的自己多會了很多東西，只是你還沒發現。"
+    },
+    {
+      "id": "roast-021",
+      "category": "roast",
+      "text": "別人的進度是別人的，你的進度是你的。比較只會讓你們兩個都焦慮。"
+    },
+    {
+      "id": "roast-022",
+      "category": "roast",
+      "text": "學測之後，人生還有很多場比賽。這只是其中一場，盡力就好。"
+    },
+    {
+      "id": "code-001",
+      "category": "code",
+      "text": "while (!ready) { study(); }  // 請確認這個迴圈會結束"
+    },
+    {
+      "id": "code-002",
+      "category": "code",
+      "text": "大腦記憶體使用率 99%，建議關閉 YouTube 分頁。"
+    },
+    {
+      "id": "code-003",
+      "category": "code",
+      "text": "Ctrl + Z 在考場上無效，請謹慎作答。"
+    },
+    {
+      "id": "code-004",
+      "category": "code",
+      "text": "讀書就像 debug：花三小時，最後發現只少了一個分號。"
+    },
+    {
+      "id": "code-005",
+      "category": "code",
+      "text": "git commit -m \"今天真的有讀書\""
+    },
+    {
+      "id": "code-006",
+      "category": "code",
+      "text": "404 Not Found：你要找的「明天再讀」已不存在。"
+    },
+    {
+      "id": "code-007",
+      "category": "code",
+      "text": "高效讀書的關鍵是減少 context switching。翻譯：手機放遠一點。"
+    },
+    {
+      "id": "code-008",
+      "category": "code",
+      "text": "系統更新中：請勿關機，請勿滑手機。"
+    },
+    {
+      "id": "code-009",
+      "category": "code",
+      "text": "進度條卡在 99% 太久了，建議重新開機（睡一覺）。"
+    },
+    {
+      "id": "code-010",
+      "category": "code",
+      "text": "考場上沒有 Stack Overflow 可以查。"
+    },
+    {
+      "id": "code-011",
+      "category": "code",
+      "text": "錯題本就是你的 bug tracker，記得定期 close issue。"
+    },
+    {
+      "id": "code-012",
+      "category": "code",
+      "text": "重開機能解決 90% 的問題。對人類來說，重開機叫做睡覺。"
+    },
+    {
+      "id": "code-013",
+      "category": "code",
+      "text": "if (考前熬夜) { 考場.狀態 = \"當機\"; }"
+    },
+    {
+      "id": "code-014",
+      "category": "code",
+      "text": "你的讀書計畫：O(n)。實際執行：O(n²)。"
+    },
+    {
+      "id": "code-015",
+      "category": "code",
+      "text": "大腦快取已滿，正在將「三角函數」寫入長期記憶……"
+    },
+    {
+      "id": "code-016",
+      "category": "code",
+      "text": "警告：偵測到過多分頁。請專心於目前視窗：課本.pdf"
+    },
+    {
+      "id": "code-017",
+      "category": "code",
+      "text": "工程師的智慧：能跑就不要亂動。考場的智慧：沒把握就不要亂改答案。"
+    },
+    {
+      "id": "code-018",
+      "category": "code",
+      "text": "sudo study --force"
+    },
+    {
+      "id": "code-019",
+      "category": "code",
+      "text": "讀書是一種遞迴：不懂 A 要先懂 B，不懂 B 要先懂 C……記得設好終止條件。"
+    },
+    {
+      "id": "code-020",
+      "category": "code",
+      "text": "Segmentation fault：請勿在考前一晚塞入整本講義。"
+    },
+    {
+      "id": "code-021",
+      "category": "code",
+      "text": "你不是不會，只是還沒 compile 完。"
+    },
+    {
+      "id": "code-022",
+      "category": "code",
+      "text": "單元測試請在模考時做完，正式上線就交給你了。"
+    }
+  ]
+}

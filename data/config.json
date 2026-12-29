@@ -1,0 +1,31 @@
+{
+  "_comment": "GSAT.EXE 設定檔。換年度時只需修改 examYear 與 targetDate。targetDate 為當地時間（依 timezone 解讀），格式 YYYY-MM-DDTHH:mm。",
+  "examName": "學科能力測驗",
+  "examYear": 116,
+  "targetDate": "2027-01-22T09:20",
+  "targetNote": "116 學年度學測：2027/01/22（五）～01/24（日）。第一節開始時間 09:20 為依往年慣例推定，正式部署前請以大考中心公告之考程表確認。",
+  "timezone": "Asia/Taipei",
+  "quoteInterval": 15000,
+  "shuffleQuotes": true,
+  "crtEffect": true,
+  "typingEffect": true,
+  "soundEnabled": false,
+  "statusInterval": 9000,
+  "statusMessages": [
+    "STATUS: STUDYING...",
+    "LOADING KNOWLEDGE...",
+    "MEMORY AVAILABLE: NOT ENOUGH",
+    "BRAIN.EXE IS NOT RESPONDING",
+    "WARNING: PROCRASTINATION DETECTED",
+    "COMPILING YOUR FUTURE...",
+    "ERROR 404: MOTIVATION NOT FOUND",
+    "DEFRAGMENTING VOCABULARY...",
+    "CAFFEINE LEVEL: CRITICAL",
+    "SLEEP.DLL MISSING — PLEASE REINSTALL",
+    "SCANNING FOR LAST-MINUTE MIRACLES...",
+    "PHONE DETECTED. PLEASE PUT IT AWAY.",
+    "BACKING UP FORMULAS TO LONG-TERM MEMORY...",
+    "CPU TEMP: HIGH (MATH IN PROGRESS)",
+    "DOWNLOADING CONFIDENCE... 37%"
+  ]
+}

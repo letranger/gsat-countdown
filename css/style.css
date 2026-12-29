@@ -1,0 +1,366 @@
+/* GSAT.EXE — Retro CRT Terminal */
+
+/* ---------- 字體（本機資源；子集化檔案由 tools/build_fonts.py 產生） ---------- */
+@font-face {
+  font-family: "GSAT Mono";
+  src: local("JetBrains Mono"), local("JetBrainsMono-Regular"),
+       url("../assets/fonts/gsat-mono-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GSAT Mono";
+  src: local("JetBrains Mono Bold"), local("JetBrainsMono-Bold"),
+       url("../assets/fonts/gsat-mono-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GSAT TC";
+  src: url("../assets/fonts/gsat-tc.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --bg: #050C07;
+  --fg: #6DFB91;
+  --fg-dim: #438C57;
+  --line: #285C38;
+  --warn: #FFB000;
+  --alert: #FF5555;
+  --accent: var(--fg);
+  --brightness: 1;
+  --glow: 0 0 .06em rgba(109, 251, 145, .55), 0 0 .35em rgba(109, 251, 145, .22);
+
+  --font-mono: "GSAT Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono",
+               "GSAT TC", "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --font-tc: "GSAT TC", "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC",
+             "GSAT Mono", ui-monospace, monospace, sans-serif;
+
+  --bar-size: clamp(11px, 0.55vw + 0.6vh + 4px, 22px);
+  --pad: clamp(10px, 2.2vmin, 40px);
+}
+
+body[data-level="warn"]   { --accent: var(--warn); }
+body[data-level="urgent"] { --accent: var(--alert); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;              /* 桌面環境不出現捲軸 */
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+p { margin: 0; }
+[hidden] { display: none !important; }
+
+/* ---------- 整體框架 ---------- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: var(--brightness);
+}
+
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  padding: .55em var(--pad);
+  font-size: var(--bar-size);
+  letter-spacing: .04em;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--fg-dim);
+}
+.bar-top    { border-bottom: 1px solid var(--line); }
+.bar-bottom { border-top: 1px solid var(--line); }
+
+.brand { color: var(--fg); font-weight: 700; }
+.brand-mark { color: var(--accent); }
+.status { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.stage-badge {
+  margin-left: auto;
+  color: var(--bg);
+  background: var(--accent);
+  padding: .1em .6em;
+  font-weight: 700;
+}
+
+.bar-bottom { justify-content: space-between; }
+.bar-bottom .sys { overflow: hidden; text-overflow: ellipsis; }
+.bar-bottom .hint { opacity: .55; }
+
+/* ---------- 左右雙欄 ---------- */
+.panes {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+  container-type: size;
+}
+.pane-quotes { border-left: 1px dashed var(--line); }
+
+.pane-head, .pane-foot {
+  flex: none;
+  font-size: var(--bar-size);
+  color: var(--fg-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pane-head .prompt { color: var(--fg); }
+
+.pane-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 倒數 ---------- */
+.cd {
+  width: 100%;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cd-lead {
+  font-family: var(--font-tc);
+  font-size: clamp(16px, min(6cqh, 6cqw), 64px);
+  color: var(--fg-dim);
+  letter-spacing: .12em;
+  font-weight: 500;
+}
+.cd-days {
+  line-height: 1;
+  margin: .04em 0 .06em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.cd-days .num {
+  font-size: clamp(56px, min(44cqh, 36cqw), 560px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.cd-days .num[data-digits="3"] { font-size: clamp(48px, min(44cqh, 26cqw), 560px); }
+.cd-days .unit {
+  font-family: var(--font-tc);
+  font-size: clamp(20px, min(10cqh, 8cqw), 140px);
+  margin-left: .25em;
+  font-weight: 700;
+}
+.cd-hm {
+  font-size: clamp(22px, min(11cqh, 8.5cqw), 150px);
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+.cd-hm .unit {
+  font-family: var(--font-tc);
+  font-size: .5em;
+  margin: 0 .5em 0 .25em;
+  color: var(--fg-dim);
+  font-weight: 500;
+}
+.cd-hm .unit:last-child { margin-right: 0; }
+.cd-stage {
+  margin-top: 1.1em;
+  font-size: clamp(12px, min(4cqh, 3.6cqw), 40px);
+  color: var(--accent);
+  letter-spacing: .1em;
+}
+
+.cd-mission {
+  font-size: clamp(36px, min(16cqh, 11cqw), 220px);
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.cd-wish {
+  margin-top: .8em;
+  font-family: var(--font-tc);
+  font-size: clamp(18px, min(6.5cqh, 5.5cqw), 72px);
+  line-height: 1.6;
+}
+
+/* ---------- 語錄 ---------- */
+.quote-box {
+  position: relative;
+  overflow: hidden;
+  justify-content: flex-start;   /* 左對齊閱讀較舒適；垂直置中 */
+  padding: 0 .2em;
+}
+.quote-text {
+  max-width: 100%;
+  max-height: 100%;
+  font-family: var(--font-tc);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: .03em;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  transition: opacity .2s ease;
+  font-size: 32px;
+}
+.quote-text.is-fading { opacity: 0; }
+.quote-rest { visibility: hidden; }
+
+.cursor {
+  display: inline-block;
+  width: .55em;
+  height: 1.05em;
+  margin: 0 .04em;
+  vertical-align: -.15em;
+  background: var(--fg);
+  animation: gsat-blink 1.2s steps(1, end) infinite;
+}
+.quote-text:not(.is-done) .cursor { animation: none; }
+
+.paused-flag { color: var(--warn); }
+
+.quote-foot {
+  display: flex;
+  flex-direction: column;
+  gap: .5em;
+}
+.quote-meta { overflow: hidden; text-overflow: ellipsis; }
+.progress {
+  height: max(3px, .35em);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--fg-dim);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@keyframes gsat-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes gsat-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ---------- CRT 特效（可於設定關閉） ---------- */
+.fx { position: fixed; inset: 0; pointer-events: none; display: none; }
+body.crt .fx { display: block; }
+.fx-scanlines {
+  background: repeating-linear-gradient(to bottom,
+    rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, .28) 2px, rgba(0, 0, 0, .28) 3px);
+  z-index: 10;
+}
+.fx-vignette {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .6) 100%);
+  z-index: 11;
+}
+body.crt .screen { text-shadow: var(--glow); }
+body.crt .stage-badge { text-shadow: none; box-shadow: 0 0 .5em color-mix(in srgb, var(--accent) 45%, transparent); }
+body.crt .cursor { box-shadow: 0 0 .3em rgba(109, 251, 145, .5); }
+
+/* ---------- 設定面板 ---------- */
+.settings {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 12, 7, .78);
+  font-size: clamp(14px, 2vmin, 20px);
+}
+.settings-win {
+  width: min(92vw, 34em);
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--bg);
+  border: 1px solid var(--fg-dim);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line);
+}
+.settings-title {
+  background: var(--fg-dim);
+  color: var(--bg);
+  padding: .4em .9em;
+  font-weight: 700;
+}
+.settings-body { padding: 1.1em 1.3em 1.3em; }
+.settings .row {
+  display: grid;
+  grid-template-columns: 8em 1fr 5em;
+  align-items: center;
+  gap: .8em;
+  padding: .45em 0;
+  cursor: pointer;
+}
+.settings .lbl { font-family: var(--font-tc); }
+.settings output, .settings .hint-text { color: var(--fg-dim); font-size: .9em; }
+.settings .row-check { grid-template-columns: 8em auto 1fr; }
+.settings .hint-text { font-size: .85em; }
+.settings input[type="checkbox"] { justify-self: start; }
+.settings input { accent-color: var(--fg); }
+.settings input[type="range"] { width: 100%; }
+.settings :focus-visible { outline: 1px dashed var(--fg); outline-offset: 3px; }
+.keys {
+  margin: 1em 0;
+  padding: .8em 0;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .35em 1em;
+  color: var(--fg-dim);
+  font-family: var(--font-tc);
+}
+kbd {
+  font-family: var(--font-mono);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  padding: 0 .35em;
+  margin-right: .3em;
+}
+.settings-actions { display: flex; gap: 1em; justify-content: flex-end; }
+.settings button {
+  font: inherit;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  padding: .3em .2em;
+  cursor: pointer;
+}
+.settings button:hover, .settings button:focus-visible { background: var(--fg); color: var(--bg); }
+.settings-note { margin-top: .8em; font-size: .8em; color: var(--fg-dim); font-family: var(--font-tc); }
+
+.noscript { position: fixed; inset: auto 0 40% 0; text-align: center; font-size: 24px; }
+
+/* ---------- 錯誤狀態 ---------- */
+body.is-error { --accent: var(--alert); }
+
+/* ---------- 窄螢幕：上下排列 ---------- */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .panes { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .pane-quotes { border-left: 0; border-top: 1px dashed var(--line); }
+  .bar .status { display: none; }
+  .bar-bottom .sys { display: none; }
+}
+
+/* ---------- 降低動態效果 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none !important; }
+  .quote-text { transition: none; }
+}

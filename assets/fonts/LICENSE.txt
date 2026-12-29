@@ -1,0 +1,13 @@
+本資料夾字型為子集化（只保留網頁用到的字元）後的版本，由 tools/build_fonts.py 產生。
+
+- gsat-mono-regular.woff / gsat-mono-bold.woff
+  來源：JetBrains Mono（Nerd Fonts 修補版 JetBrainsMonoNL Nerd Font Mono）
+  Copyright 2020 The JetBrains Mono Project Authors
+  授權：SIL Open Font License 1.1  https://openfontlicense.org
+
+- gsat-tc.woff
+  來源：Noto Sans TC（可變字重）
+  Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+  授權：SIL Open Font License 1.1  https://openfontlicense.org
+
+依 OFL 規定，修改後之字型不得使用保留字型名稱，因此在 CSS 中以 "GSAT Mono"、"GSAT TC" 命名。
